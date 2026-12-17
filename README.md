@@ -12,4 +12,3 @@ Travellers can post upcoming journeys with route, date range, layover, and langu
 - Open private conversations after a request is accepted
 - Keep an activity log of journey, request, and message actions
 - Register with mandatory email verification and consent
-

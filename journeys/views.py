@@ -1,23 +1,35 @@
 import logging
-
-from django.contrib.auth.decorators import login_required
 import secrets
 from datetime import timedelta
 
 from django.conf import settings
 from django.contrib.auth import login, logout
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth.hashers import check_password, make_password
 from django.core.mail import send_mail
-from django.http import Http404
-from django.shortcuts import get_object_or_404
-from django.utils import timezone
-from django.views.decorators.http import require_POST
-from django.views.decorators.clickjacking import xframe_options_sameorigin
 from django.core.paginator import Paginator
-from django.shortcuts import redirect, render
+from django.http import Http404
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
+from django.views.decorators.clickjacking import xframe_options_sameorigin
+from django.views.decorators.http import require_POST
 
-from .forms import ConnectionRequestForm, EmailCodeForm, JourneyForm, MessageForm, ProfileForm, RegistrationEmailForm, RegistrationForm
-from .models import ConnectionRequest, Conversation, EmailVerificationCode, Journey, Notification, UserProfile
+from .forms import (
+    EmailCodeForm,
+    JourneyForm,
+    MessageForm,
+    ProfileForm,
+    RegistrationEmailForm,
+    RegistrationForm,
+)
+from .models import (
+    ConnectionRequest,
+    Conversation,
+    EmailVerificationCode,
+    Journey,
+    Notification,
+    UserProfile,
+)
 
 logger = logging.getLogger(__name__)
 

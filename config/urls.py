@@ -8,5 +8,4 @@ urlpatterns = [
     path("accounts/logout/", journey_views.logout_user, name="logout"),
     path("accounts/", include("django.contrib.auth.urls")),
     path("", include("journeys.urls")),
-    path("", include(("journeys.urls", "connections"), namespace="connections")),
 ]
