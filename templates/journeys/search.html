@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find a traveller | FlyTogether</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/core/css/journeys.css?v=14">
+</head>
+
+<body>
+    {% include 'includes/floating_nav.html' %}
+    <header class="journey-header"><a class="brand brand-light" href="/">Fly<span>Together</span></a><a href="/"
+            class="back-home">Back to home</a></header>
+    <main class="page-shell">
+        <section class="search-page">
+            <p class="eyebrow">FIND A TRAVELLER</p>
+            <h1>Search matching journeys</h1>
+            <form class="search-fields" method="get"><div class="route-fields"><input id="departure-city" name="departure_city" value="{{ departure_city }}"
+                    placeholder="Departure city"><button class="route-swap" id="route-swap" type="button" aria-label="Swap departure and arrival cities" title="Swap route">⇅</button><input id="arrival-city" name="arrival_city" value="{{ arrival_city }}"
+                    placeholder="Arrival city"></div><input name="layover_airport" value="{{ layover_airport }}"
+                    placeholder="Layover airport"><input name="layover_terminal" value="{{ layover_terminal }}"
+                    placeholder="Layover terminal"><input name="departure_date_from" value="{{ departure_date_from }}"
+                    type="date" aria-label="Travel date from" required><input name="departure_date_to" value="{{ departure_date_to }}"
+                    type="date" aria-label="Travel date to" required><button type="submit">Search journeys</button>
+            </form>
+            {% if city_required %}<p class="search-error">Enter a departure city, arrival city, or layover airport to search.</p>{% endif %}
+            {% if date_required %}<p class="search-error">Select both a travel date from and a travel date to.</p>{% endif %}
+            {% if invalid_date_range %}<p class="search-error">Travel date to must be on or after travel date from.</p>{% endif %}
+            {% if has_search %}
+            <div class="results-heading"><h2>Matching travellers</h2><span>{{ page_obj.paginator.count }} found</span></div>
+            <div class="results">{% for journey in journeys %}<article class="journey-card">
+                    <div class="avatar">{{ journey.traveller.username|first|upper }}</div>
+                    <div>
+                        <p class="name">{{ journey.traveller.first_name|default:journey.traveller.username }}</p>
+                        <p>{{ journey.departure_city }} to {{ journey.arrival_city }} · {{journey.departure_date|date:"dM Y" }}</p>
+                        <p class="trust-status">{% if journey.traveller.profile.email_verified %}✓ Email verified{% endif %}{% if journey.traveller.profile.phone_verified %} ✓ Phone verified{% endif %}</p>
+                        {% if journey.layover_airport %}<p>Layover: {{ journey.layover_airport }}{% if journey.layover_terminal %} · {{ journey.layover_terminal }}{% endif %}</p>{% endif %}
+                        {% if journey.languages_spoken %}
+                        <p>Languages: {{journey.languages_spoken }}</p>
+                        {% endif %}
+                    </div>
+                    {% if user.is_authenticated and journey.traveller == user %}
+                    <span class="connect own-journey">Your journey</span>
+                    {% elif user.is_authenticated %}
+                    <form method="post" action="{% url 'journeys:send' journey.id %}">{% csrf_token %}<button class="connect" type="submit">Connect</button></form>
+                    {% else %}
+                    <a class="connect login-connect" href="/accounts/login/?next={{ request.get_full_path|urlencode }}">Connect</a>
+                    {% endif %}
+                </article>{% empty %}<p class="empty">No matching journeys were found. Try another date or route.</p>
+                {%endfor %}
+            </div>
+            {% if page_obj.paginator.num_pages > 1 %}
+            <nav class="pagination" aria-label="Search result pages">
+                {% if page_obj.has_previous %}<a href="?departure_city={{ departure_city|urlencode }}&arrival_city={{ arrival_city|urlencode }}&departure_date={{ departure_date }}&page={{ page_obj.previous_page_number }}">Previous</a>{% endif %}
+                <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+                {% if page_obj.has_next %}<a href="?departure_city={{ departure_city|urlencode }}&arrival_city={{ arrival_city|urlencode }}&departure_date={{ departure_date }}&page={{ page_obj.next_page_number }}">Next</a>{% endif %}
+            </nav>
+            {% endif %}
+            {% endif %}
+        </section>
+    </main>
+    <script>
+        document.getElementById("route-swap").addEventListener("click", () => {
+            const departure = document.getElementById("departure-city");
+            const arrival = document.getElementById("arrival-city");
+            [departure.value, arrival.value] = [arrival.value, departure.value];
+        });
+    </script>
+</body>
+
+</html>

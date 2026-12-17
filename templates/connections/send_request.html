@@ -1,0 +1,5 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Send request | FlyTogether</title><link rel="stylesheet" href="/static/core/css/connections.css"></head>
+<body>{% include 'includes/floating_nav.html' %}
+<header class="connection-header"><a href="/">Fly<span>Together</span></a><a href="{% url 'connections:inbox' %}">My requests</a></header>
+<main class="connection-page"><section class="request-card"><p class="eyebrow">CONNECTION REQUEST</p><h1>Connect with {{ journey.traveller.first_name|default:journey.traveller.username }}</h1><p class="route">{{ journey.departure_city }} to {{ journey.arrival_city }} · {{ journey.departure_date|date:"d M Y" }}</p><p>Tell the traveller who you are and how they could help your family member.</p><form method="post">{% csrf_token %}{% for field in form %}<div class="request-field">{{ field.label_tag }}{{ field }}{% for error in field.errors %}<small>{{ error }}</small>{% endfor %}</div>{% endfor %}<button type="submit">Send connection request</button></form></section></main></body></html>

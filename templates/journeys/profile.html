@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My profile | FlyTogether</title>
+  <link rel="stylesheet" href="/static/core/css/journeys.css?v=8">
+  <link rel="stylesheet" href="/static/core/css/profile.css?v=4">
+</head>
+
+<body>
+  {% include 'includes/floating_nav.html' %}
+  <header class="journey-header">
+    <a class="brand brand-light" href="/">Fly<span>Together</span></a>
+    <a href="{% url 'journeys:my_journeys' %}" class="back-home">My journeys</a>
+  </header>
+
+  <main class="profile-page">
+    <section class="profile-card">
+      <div class="profile-avatar">{{ user.username|first|upper }}</div>
+      <div>
+        <p class="eyebrow">MY PROFILE</p>
+        <h1>{{ user.first_name|default:user.username }}{% if user.last_name %} {{ user.last_name }}{% endif %}</h1>
+        <div class="badges">
+          <span class="badge {% if profile.email_verified %}verified{% endif %}"><b>✉</b>Email {% if profile.email_verified %}verified <i class="verification-tick">✓</i>{% else %}not verified{% endif %}</span>
+          <span class="badge {% if profile.phone_verified %}verified{% endif %}"><b>☎</b>Phone {% if profile.phone_verified %}verified ✓{% else %}not verified{% endif %}</span>
+        </div>
+      </div>
+    </section>
+
+    {% if edit_mode %}
+    <section class="profile-form">
+      <div class="profile-section-heading">
+        <div>
+          <h2>Edit profile</h2>
+          <p>Update the details shown on your FlyTogether profile.</p>
+        </div>
+        <a class="cancel-edit" href="{% url 'journeys:profile' %}">Cancel</a>
+      </div>
+      <form method="post" id="profile-form">
+        {% csrf_token %}
+        <div class="profile-field">{{ form.first_name.label_tag }}{{ form.first_name }}{{ form.first_name.errors }}</div>
+        <div class="profile-field">{{ form.last_name.label_tag }}{{ form.last_name }}{{ form.last_name.errors }}</div>
+        <div class="profile-field">{{ form.email.label_tag }}{{ form.email }}{{ form.email.errors }}</div>
+        <div class="profile-field">{{ form.phone_number.label_tag }}{{ form.phone_number }}{{ form.phone_number.errors }}</div>
+        {{ form.languages.as_hidden }}
+        <div class="profile-field language-field">
+          <label>Languages</label>
+          <p class="field-help">Add each language separately.</p>
+          <div class="language-list" id="language-list">
+            {% for language in languages %}
+            <div class="language-entry"><input type="text" value="{{ language }}" aria-label="Language"><button type="button" class="remove-language" aria-label="Remove language">×</button></div>
+            {% endfor %}
+          </div>
+          <button type="button" class="add-language" id="add-language">+ Add one more language</button>
+        </div>
+        <button type="submit">Update profile</button>
+      </form>
+    </section>
+    {% else %}
+    <section class="profile-form profile-summary">
+      <div class="profile-section-heading">
+        <div>
+          <h2>Your information</h2>
+          <p>These details were saved when you registered.</p>
+        </div>
+        <a class="edit-profile" href="{% url 'journeys:profile' %}?edit=1">Edit profile</a>
+      </div>
+      <dl class="profile-details">
+        <div><dt>Username</dt><dd>{{ user.username }}</dd></div>
+        <div><dt>Email address</dt><dd>{{ user.email }}</dd></div>
+        <div><dt>Phone number</dt><dd>{{ profile.phone_number|default:"Not added" }}</dd></div>
+        <div class="profile-languages"><dt>Languages</dt><dd>{% for language in languages %}<span>{{ language }}</span>{% empty %}Not added{% endfor %}</dd></div>
+      </dl>
+    </section>
+    {% endif %}
+    <section class="verification-note">
+      <strong>Verification setup</strong>
+      <p>Your email was verified during registration. Phone verification will be available once SMS OTP is connected.</p>
+    </section>
+  </main>
+
+  {% if edit_mode %}
+  <script>
+    (() => {
+      const list = document.getElementById("language-list");
+      const hidden = document.getElementById("id_languages");
+      const form = document.getElementById("profile-form");
+      const addButton = document.getElementById("add-language");
+      const syncLanguages = () => {
+        hidden.value = [...list.querySelectorAll("input")].map((input) => input.value.trim()).filter(Boolean).join(", ");
+      };
+      const addLanguage = () => {
+        const entry = document.createElement("div");
+        const input = document.createElement("input");
+        const remove = document.createElement("button");
+        entry.className = "language-entry";
+        input.type = "text";
+        input.setAttribute("aria-label", "Language");
+        remove.type = "button";
+        remove.className = "remove-language";
+        remove.setAttribute("aria-label", "Remove language");
+        remove.textContent = "×";
+        entry.append(input, remove);
+        list.append(entry);
+      };
+      addButton.addEventListener("click", addLanguage);
+      list.addEventListener("click", (event) => {
+        if (event.target.closest(".remove-language")) event.target.closest(".language-entry").remove();
+      });
+      form.addEventListener("submit", syncLanguages);
+    })();
+  </script>
+  {% endif %}
+</body>
+
+</html>

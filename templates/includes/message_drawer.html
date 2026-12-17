@@ -1,0 +1,53 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'core/css/message-drawer.css' %}?v=2">
+<div class="message-drawer" id="message-drawer" hidden>
+  <div class="message-drawer-head">
+    <strong>Accepted travellers</strong>
+    <button type="button" id="close-message-drawer" aria-label="Close messages">×</button>
+  </div>
+  <section class="message-contact-list" id="message-contact-list">
+    {% for thread in message_threads %}
+      <div class="message-contact">
+        {% if thread.connection_request.requester == user %}
+          <strong>{{ thread.connection_request.journey.traveller.first_name|default:thread.connection_request.journey.traveller.username }}</strong>
+        {% else %}
+          <strong>{{ thread.connection_request.requester.first_name|default:thread.connection_request.requester.username }}</strong>
+        {% endif %}
+        <button class="send-message" type="button" data-conversation-id="{{ thread.id }}" data-thread-url="{% url 'journeys:conversation' thread.id %}?drawer=1">Send message</button>
+      </div>
+    {% empty %}
+      <p class="message-empty">No accepted travellers yet.</p>
+    {% endfor %}
+  </section>
+  <section class="message-thread" id="message-thread" hidden>
+    <button class="back-to-travellers" id="back-to-travellers" type="button">All travellers</button>
+    <iframe id="message-thread-frame" title="Private conversation"></iframe>
+  </section>
+</div>
+<button class="message-drawer-toggle" id="message-drawer-toggle" type="button">Messages</button>
+<script>
+  (() => {
+    const drawer = document.getElementById("message-drawer");
+    const openButton = document.getElementById("message-drawer-toggle");
+    const closeButton = document.getElementById("close-message-drawer");
+    const list = document.getElementById("message-contact-list");
+    const thread = document.getElementById("message-thread");
+    const frame = document.getElementById("message-thread-frame");
+    const backButton = document.getElementById("back-to-travellers");
+    openButton.addEventListener("click", () => { drawer.hidden = false; list.hidden = false; thread.hidden = true; });
+    closeButton.addEventListener("click", () => { drawer.hidden = true; frame.src = ""; });
+    document.querySelectorAll("[data-thread-url]").forEach((button) => { button.addEventListener("click", () => { frame.src = button.dataset.threadUrl; list.hidden = true; thread.hidden = false; }); });
+    backButton.addEventListener("click", () => { frame.src = ""; thread.hidden = true; list.hidden = false; });
+    const requestedConversation = new URLSearchParams(window.location.search).get("open_chat");
+    if (requestedConversation) {
+      const requestedButton = document.querySelector(`[data-conversation-id="${requestedConversation}"]`);
+      if (requestedButton) { requestedButton.click(); drawer.hidden = false; }
+    }
+    document.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-open-chat]");
+      if (!button) return;
+      const threadButton = document.querySelector(`[data-conversation-id="${button.dataset.openChat}"]`);
+      if (threadButton) { threadButton.click(); drawer.hidden = false; }
+    });
+  })();
+</script>

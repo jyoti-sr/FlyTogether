@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>My requests | FlyTogether</title>
+    <link rel="stylesheet" href="/static/core/css/connections.css?v=2">
+</head>
+
+<body>{% include 'includes/floating_nav.html' %}
+    <header class="connection-header"><a href="/">Fly<span>Together</span></a><a href="{% url 'journeys:create' %}">Post
+            a journey</a></header>
+    <main class="connection-page inbox">
+        <h1>My connection requests</h1>
+        <section>
+            <h2>Requests received</h2>{% for item in received_requests %}<article class="request-row">
+                <div><strong>{{ item.requester.first_name|default:item.requester.username }}</strong>
+                    <p>{{ item.journey.departure_city }} to {{ item.journey.arrival_city }} · {{
+                        item.journey.departure_date|date:"d M Y" }}</p>
+                </div>{% if item.status == 'pending' %}<div class="row-actions">
+                    <form method="post" action="{% url 'connections:respond' item.id 'accept' %}">{% csrf_token
+                        %}<button>Accept</button></form>
+                    <form method="post" action="{% url 'connections:respond' item.id 'decline' %}">{% csrf_token
+                        %}<button class="decline">Decline</button></form>
+                </div>{% elif item.status == 'accepted' %}<button class="open-chat" type="button"
+                    data-open-chat="{{ item.conversation.id }}">Open chat</button>{% else %}<span
+                    class="status">Declined</span>{% endif %}
+            </article>{% empty %}<p class="empty">You have not received any requests yet.</p>{% endfor %}
+        </section>
+        <section>
+            <h2>Requests sent</h2>{% for item in sent_requests %}<article class="request-row">
+                <div><strong>{{ item.journey.traveller.first_name|default:item.journey.traveller.username }}</strong>
+                    <p>{{ item.journey.departure_city }} to {{ item.journey.arrival_city }} · {{
+                        item.journey.departure_date|date:"d M Y" }}</p>
+                </div>{% if item.status == 'accepted' %}<button class="open-chat" type="button"
+                    data-open-chat="{{ item.conversation.id }}">Open chat</button>{% else %}<span class="status">{{
+                    item.get_status_display }}</span>{% endif %}
+            </article>{% empty %}<p class="empty">You have not sent any requests yet.</p>{% endfor %}
+        </section>
+    </main>
+</body>
+
+</html>

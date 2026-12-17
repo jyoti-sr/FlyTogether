@@ -1,0 +1,473 @@
+:root {
+    --ink: #111;
+    --orange: #f97316;
+    --orange-dark: #e45e0d;
+    --cream: #fff8f3;
+    --line: #e7e3e0
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font: 16px "DM Sans", sans-serif
+}
+
+.journey-header {
+    height: 80px;
+    padding: 0 max(5vw, 32px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--ink);
+    color: #fff
+}
+
+.page-shell {
+    max-width: 1000px;
+    margin: auto;
+    padding: 34px 24px 70px
+}
+
+.brand {
+    color: var(--ink);
+    font: 700 21px Manrope, sans-serif;
+    text-decoration: none
+}
+
+.brand-light {
+    color: #fff
+}
+
+.brand span {
+    color: var(--orange)
+}
+
+.back-home {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px
+}
+
+.form-card,
+.search-page {
+    max-width: 720px;
+    margin: 55px auto 0
+}
+
+.form-card {
+    padding: 38px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px
+}
+
+.eyebrow {
+    margin: 0 0 10px;
+    color: black;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px
+}
+
+h1,
+h2 {
+    margin: 0;
+    font-family: Manrope, sans-serif;
+    letter-spacing: -1.5px
+}
+
+h1 {
+    font-size: 36px
+}
+
+.intro {
+    color: #666;
+    line-height: 1.5
+}
+
+.field {
+    margin-top: 20px
+}
+
+.field label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 14px;
+    font-weight: 700
+}
+
+.field input:not([type=checkbox]) {
+    width: 100%;
+    height: 45px;
+    padding: 10px;
+    border: 1px solid #cfc8c3;
+    border-radius: 7px;
+    font: inherit
+}
+
+.checkbox-field {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 14px;
+    background: #fff0e5;
+    border-radius: 7px
+}
+
+.checkbox-field label {
+    order: 2;
+    margin: 0;
+    font-weight: 400;
+    line-height: 1.4
+}
+
+.checkbox-field input {
+    margin-top: 3px
+}
+
+button {
+    min-height: 44px;
+    padding: 0 19px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--orange);
+    color: var(--ink);
+    font-weight: 700;
+    cursor: pointer
+}
+
+button:hover {
+    background: var(--orange-dark);
+    color: #fff
+}
+
+.form-card form>button {
+    width: 100%;
+    margin-top: 26px
+}
+
+.search-fields {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) auto;
+    gap: 14px;
+    margin: 27px 0 46px
+}
+
+.search-fields input {
+    min-width: 0;
+    height: 44px;
+    padding: 9px;
+    border: 1px solid #cfc8c3;
+    border-radius: 7px;
+    font: inherit
+}
+
+.route-fields {
+    display: grid;
+    grid-column: span 2;
+    grid-template-columns: minmax(0, 1fr) 38px minmax(0, 1fr);
+    gap: 8px;
+}
+
+.route-swap {
+    width: 38px;
+    min-height: 40px;
+    padding: 0;
+    border-radius: 7px;
+    background: var(--orange);
+    color: var(--ink);
+    font-size: 20px;
+    line-height: 1;
+}
+
+.search-page h2 {
+    font-size: 21px
+}
+
+.results {
+    display: grid;
+    gap: 12px
+}
+
+.journey-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 17px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 10px
+}
+
+.avatar {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background: #ffe0cc;
+    color: #77350e;
+    font-weight: 700
+}
+
+.journey-card p {
+    margin: 3px 0;
+    color: #666;
+    font-size: 14px
+}
+
+.journey-card .name {
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 700
+}
+
+.connect {
+    margin-left: auto;
+    white-space: nowrap
+}
+
+.journey-card form {
+    margin-left: auto
+}
+
+.own-journey {
+    margin-left: auto;
+    background: var(--orange);
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 0 13px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap
+}
+
+.empty {
+    padding: 24px;
+    background: #fff;
+    border-radius: 8px;
+    color: #666
+}
+
+@media(max-width:650px) {
+    .journey-header {
+        height: 68px;
+        padding: 0 20px
+    }
+
+    .form-card,
+    .search-page {
+        margin-top: 35px
+    }
+
+    .search-fields {
+        grid-template-columns: 1fr
+    }
+
+    .route-fields {
+        grid-column: auto
+    }
+
+    .journey-card {
+        align-items: flex-start;
+        flex-wrap: wrap
+    }
+
+    .connect {
+        margin-left: 58px
+    }
+
+    h1 {
+        font-size: 30px
+    }
+}
+
+body {
+    min-height: 100vh;
+    background: #ffa35d !important
+}
+
+.page-shell {
+    max-width: 1120px;
+    padding-top: 20px
+}
+
+.search-page {
+    max-width: 100%;
+    margin-top: 0
+}
+
+.search-page h1 {
+    font-size: 29px
+}
+
+.search-fields {
+    max-width: 1120px;
+    margin: 16px 0 25px
+}
+
+.search-fields input,
+.search-fields button {
+    height: 40px;
+    min-height: 40px
+}
+
+.results-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 11px
+}
+
+.results-heading h2 {
+    margin: 0;
+    font-size: 19px
+}
+
+.results-heading span {
+    padding: 3px 8px;
+    border-radius: 99px;
+    background: #111111;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700
+}
+
+.results {
+    max-width: 760px;
+    gap: 7px
+}
+
+.results-heading,
+.pagination {
+    max-width: 760px
+}
+
+.journey-card {
+    min-height: 62px;
+    gap: 11px;
+    padding: 10px 13px
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 12px
+}
+
+.journey-card p {
+    margin: 1px 0;
+    font-size: 12px
+}
+
+.journey-card .name {
+    font-size: 14px
+}
+
+.connect {
+    min-height: 34px;
+    padding: 0 13px;
+    font-size: 12px
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 22px;
+    font-size: 13px
+}
+
+.pagination a {
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: #111111;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700
+}
+
+.login-connect {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none
+}
+.trust-status { color: #e45e0d !important; font-weight: 700; }
+.own-journey { margin-left: auto; color: #666; font-size: 12px; font-weight: 700; }
+.connect { background: #f97316 !important; color: #111111 !important; }
+.connect:hover { background: #e45e0d !important; color: #ffffff !important; }
+
+.search-error {
+    margin: -14px 0 18px;
+    color: #111;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.my-journey-card {
+    position: relative;
+}
+
+.journey-actions {
+    position: relative;
+    margin-left: auto;
+}
+
+.journey-actions summary {
+    width: 34px;
+    height: 34px;
+    background: transparent;
+    color: #111;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 29px;
+    list-style: none;
+    text-align: center;
+}
+
+.journey-actions summary::-webkit-details-marker {
+    display: none;
+}
+
+.journey-action-menu {
+    position: absolute;
+    z-index: 5;
+    top: 40px;
+    right: 0;
+    width: 142px;
+    padding: 6px;
+    border: 1px solid #e7e3e0;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+}
+
+.journey-action-menu a,
+.journey-action-menu button {
+    display: block;
+    width: 100%;
+    min-height: 32px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: #111;
+    cursor: pointer;
+    font: 700 12px "DM Sans", sans-serif;
+    text-align: left;
+    text-decoration: none;
+}
+
+.journey-action-menu a:hover,
+.journey-action-menu button:hover {
+    background: #ffad78;
+}

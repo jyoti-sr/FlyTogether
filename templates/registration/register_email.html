@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verify your email | FlyTogether</title>
+  <link rel="stylesheet" href="/static/core/css/login.css?v=11">
+</head>
+
+<body>
+  <header class="login-header"><a href="/">Fly<span>Together</span></a></header>
+  <main class="verification-page">
+    <section class="login-card verification-card">
+      <p>STEP 1 OF 3</p>
+      <h1>Verify your email</h1>
+      <span class="login-copy">Enter your email address and we will send a six-digit verification code.</span>
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="login-error">{{ form.non_field_errors }}</div>{% endif %}
+        <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+        {{ form.email }}
+        {{ form.email.errors }}
+        <button type="submit">Send verification code</button>
+      </form>
+
+      <p class="login-switch">Already have an account? <a href="/accounts/login/">Log in</a></p>
+      <a class="return-home" href="/">Back to home</a>
+    </section>
+  </main>
+  <footer class="login-footer">FlyTogether · Travel with more peace of mind</footer>
+</body>
+
+</html>

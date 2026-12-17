@@ -1,0 +1,311 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FlyTogether helps families find a trusted travel companion for loved ones.">
+  <title>FlyTogether | Travel with peace of mind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'core/css/home.css' %}?v=22">
+</head>
+
+<body>
+  {% if user.is_authenticated %}{% include 'includes/message_drawer.html' %}{% endif %}
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="side-drawer" id="side-drawer" aria-label="Site navigation" aria-hidden="true" hidden>
+    <div class="drawer-top"><a class="brand" href="/"><span class="brand-mark">FT</span><span>Fly<span>Together</span></span></a><button class="drawer-close" id="drawer-close" type="button" aria-label="Close menu">×</button></div>
+    <nav class="drawer-nav">
+      <a href="/">Home</a><a href="{% url 'journeys:search' %}">Find a traveller</a>
+      {% if user.is_authenticated %}
+      <a href="{% url 'journeys:create' %}">Post a journey</a><a href="{% url 'journeys:my_journeys' %}">My journeys</a><a href="{% url 'journeys:inbox' %}">Messages</a><a href="{% url 'journeys:notifications' %}">Notifications{% if unread_notification_count %} ({{ unread_notification_count }}){% endif %}</a><a href="/accounts/logout/">Log out</a>
+      {% else %}
+      <span class="drawer-divider"></span><a href="/accounts/login/">Log in</a><a class="drawer-join" href="/accounts/register/">Join FlyTogether</a>
+      {% endif %}
+    </nav>
+  </aside>
+  <div class="app-content">
+  <header class="site-header">
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <a class="brand" href="/" aria-label="FlyTogether home">
+      <span class="brand-mark" aria-hidden="true">FT</span><span>Fly<span>Together</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Primary navigation">
+      <a href="#how-it-works">How it works</a>
+      <a href="#safety">Safety</a>
+    </nav>
+    <div class="header-actions">
+      {% if user.is_authenticated %}
+      <a class="notification-link" href="{% url 'journeys:notifications' %}" aria-label="Notifications">🔔{% if unread_notification_count %}<b>{{ unread_notification_count }}</b>{% endif %}</a>
+      <span class="user-header-status">
+        <a class="login-link profile-link" href="{% url 'journeys:profile' %}">{{ user.username }}</a>
+        <span class="header-trust-badges" aria-label="Verification status">
+          <span class="header-trust-badge {% if user.profile.email_verified %}verified{% endif %}" data-tooltip="Email {% if user.profile.email_verified %}verified{% else %}not verified{% endif %}">&#9993;{% if user.profile.email_verified %}<b class="verification-tick">&#10003;</b>{% else %}!{% endif %}</span>
+          <span class="header-trust-badge {% if user.profile.phone_verified %}verified{% endif %}" data-tooltip="Phone number {% if user.profile.phone_verified %}verified{% else %}not verified{% endif %}">&#9742;{% if user.profile.phone_verified %}&#10003;{% else %}!{% endif %}</span>
+          <span class="header-trust-badge header-community-badge" data-tooltip="Badges earned for helping travellers">🏅</span>
+        </span>
+      </span>
+      {% else %}
+      <a class="login-link" href="/accounts/login/">Log in</a>
+      {% endif %}
+    </div>
+  </header>
+
+  <main>
+    <section class="journey-search" id="start">
+      <div class="search-intro">
+        <p class="eyebrow"><span></span> START HERE</p>
+        <h2>Find the right journey</h2>
+      </div>
+      <form class="search-form" action="{% url 'journeys:search' %}" method="get">
+        <label>From <input name="departure_city" type="text" placeholder="Departure city" aria-label="Departure city"></label>
+        <label>To <input name="arrival_city" type="text" placeholder="Arrival city" aria-label="Arrival city"></label>
+        <label>Layover airport <input name="layover_airport" type="text" placeholder="Layover airport" aria-label="Layover airport"></label>
+        <label>Layover terminal <input name="layover_terminal" type="text" placeholder="Layover terminal" aria-label="Layover terminal"></label>
+        <label class="date-label">Date from
+          <div class="date-picker">
+            <input id="travel-date" type="text" placeholder="Select date" aria-label="Travel date from" readonly>
+            <input id="travel-date-value" name="departure_date_from" type="hidden">
+            <button id="date-picker-button" class="date-picker-button" type="button" aria-label="Choose start date">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v3M17 2v3M3.5 9h17M5 5h14a1.5 1.5 0 0 1 1.5 1.5v12A1.5 1.5 0 0 1 19 20H5a1.5 1.5 0 0 1-1.5-1.5v-12A1.5 1.5 0 0 1 5 5Z"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01"/></svg>
+            </button>
+            <div id="calendar-popup" class="calendar-popup" hidden></div>
+          </div>
+        </label>
+        <label class="date-label">Date to
+          <div class="date-picker">
+            <input id="travel-date-to" type="text" placeholder="Select date" aria-label="Travel date to" readonly>
+            <input id="travel-date-to-value" name="departure_date_to" type="hidden">
+            <button id="date-picker-to-button" class="date-picker-button" type="button" aria-label="Choose end date">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v3M17 2v3M3.5 9h17M5 5h14a1.5 1.5 0 0 1 1.5 1.5v12A1.5 1.5 0 0 1 19 20H5a1.5 1.5 0 0 1-1.5-1.5v-12A1.5 1.5 0 0 1 5 5Z"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01"/></svg>
+            </button>
+            <div id="calendar-popup-to" class="calendar-popup" hidden></div>
+          </div>
+        </label>
+        <button class="button" type="submit">Search journeys</button>
+      </form>
+    </section>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> Travel with more peace of mind</p>
+        <h1>Every journey feels better <em>together.</em></h1>
+        <p class="hero-text">Connect your loved one with a fellow traveller on the same route, so they have a familiar,
+          trusted person nearby.</p>
+        <div class="hero-actions">
+          <a class="button" href="#start">Find a traveller</a>
+          <a class="text-link" href="#how-it-works">See how it works <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="member-note">
+          <div class="avatars" aria-hidden="true"><b>R</b><b>S</b><b>A</b></div><span>Built for families travelling far
+            from home.</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a family traveller at an airport">
+        <div class="route route-one"></div>
+        <div class="route route-two"></div>
+        <div class="plane">✦</div>
+        <div class="flight-card">
+          <span class="card-label">YOUR TRIP</span>
+          <div class="flight-cities"><strong>LON</strong><span class="flight-line"></span><strong>DEL</strong></div>
+          <small>London &nbsp;•&nbsp; Delhi &nbsp;•&nbsp; 12 Jun</small>
+        </div>
+        <div class="traveller-card">
+          <div class="traveller-avatar">A</div>
+          <div><strong>Aarav is travelling too</strong><small>Same flight · Speaks Hindi & English</small></div><span
+            class="verified">✓</span>
+        </div>
+        <div class="person person-back">
+          <div class="head"></div>
+          <div class="body"></div>
+        </div>
+        <div class="person person-front">
+          <div class="head"></div>
+          <div class="hair"></div>
+          <div class="body"></div>
+          <div class="bag"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="paths" id="how-it-works">
+      <div class="section-heading">
+        <p class="eyebrow"><span></span> MADE FOR BOTH SIDES</p>
+        <h1>One journey. A meaningful connection.</h1>
+      </div>
+      <div class="path-grid">
+        <article class="path-card traveller">
+          <div class="icon-circle">✈</div>
+          <p class="card-kicker">I'M TRAVELLING</p>
+          <h3>Share your journey</h3>
+          <p>Post your upcoming travel details and choose whether you are open to connection requests.</p><a
+            href="#">Post a journey <span>↗</span></a>
+        </article>
+        <article class="path-card family">
+          <div class="icon-circle">♡</div>
+          <p class="card-kicker">I NEED A COMPANION</p>
+          <h3>Find a familiar face</h3>
+          <p>Search for someone travelling the same route and send a request to connect with them.</p><a href="#">Find a
+            traveller <span>↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="steps" id="safety">
+      <div>
+        <p class="eyebrow"><span></span> DESIGNED WITH CARE</p>
+        <h2>Connection stays in your control.</h2>
+      </div>
+      <ol>
+        <li><b>01</b>
+          <div>
+            <h3>Search a matching journey</h3>
+            <p>Find travellers by route, date, and flight.</p>
+          </div>
+        </li>
+        <li><b>02</b>
+          <div>
+            <h3>Send a connection request</h3>
+            <p>Introduce your family member and what support they may need.</p>
+          </div>
+        </li>
+        <li><b>03</b>
+          <div>
+            <h3>Connect only when accepted</h3>
+            <p>Private chat opens only after the traveller agrees.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="/"><span class="brand-mark">FT</span><span>Fly<span>Together</span></span></a>
+    <p>Helping loved ones travel with confidence.</p><span>© 2026 FlyTogether</span>
+  </footer>
+  </div>
+  <script>
+    const travelDate = document.getElementById("travel-date");
+    const menuToggle = document.getElementById("menu-toggle");
+    const sideDrawer = document.getElementById("side-drawer");
+    const drawerBackdrop = document.getElementById("drawer-backdrop");
+    const drawerClose = document.getElementById("drawer-close");
+    function closeDrawer() { sideDrawer.classList.remove("open"); sideDrawer.hidden = true; drawerBackdrop.hidden = true; sideDrawer.setAttribute("aria-hidden", "true"); menuToggle.setAttribute("aria-expanded", "false"); }
+    function openDrawer() { sideDrawer.hidden = false; sideDrawer.classList.add("open"); drawerBackdrop.hidden = false; sideDrawer.setAttribute("aria-hidden", "false"); menuToggle.setAttribute("aria-expanded", "true"); }
+    menuToggle.addEventListener("click", openDrawer);
+    drawerClose.addEventListener("click", closeDrawer);
+    drawerBackdrop.addEventListener("click", closeDrawer);
+    const travelDateValue = document.getElementById("travel-date-value");
+    const pickerButton = document.getElementById("date-picker-button");
+    const calendarPopup = document.getElementById("calendar-popup");
+    let displayDate = new Date();
+    if (travelDateValue.value) {
+      const existingDate = new Date(`${travelDateValue.value}T00:00:00`);
+      travelDate.value = existingDate.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+      displayDate = existingDate;
+    }
+
+    function renderCalendar() {
+      const year = displayDate.getFullYear();
+      const month = displayDate.getMonth();
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const daysInPreviousMonth = new Date(year, month, 0).getDate();
+      const monthName = displayDate.toLocaleString("en-GB", { month: "long", year: "numeric" });
+      let days = "";
+
+      for (let i = firstDay - 1; i >= 0; i--) {
+        days += `<button type="button" class="calendar-day outside" data-offset="-1" data-day="${daysInPreviousMonth - i}">${daysInPreviousMonth - i}</button>`;
+      }
+      for (let day = 1; day <= daysInMonth; day++) {
+        days += `<button type="button" class="calendar-day" data-offset="0" data-day="${day}">${day}</button>`;
+      }
+      const remaining = 42 - (firstDay + daysInMonth);
+      for (let day = 1; day <= remaining; day++) {
+        days += `<button type="button" class="calendar-day outside" data-offset="1" data-day="${day}">${day}</button>`;
+      }
+
+      calendarPopup.innerHTML = `<div class="calendar-heading"><button type="button" data-action="previous" aria-label="Previous month">‹</button><strong>${monthName}</strong><button type="button" data-action="next" aria-label="Next month">›</button></div><div class="calendar-weekdays"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div><div class="calendar-days">${days}</div><div class="calendar-actions"><button type="button" data-action="confirm">OK</button></div>`;
+    }
+
+    function toggleCalendar() {
+      calendarPopup.hidden = !calendarPopup.hidden;
+      if (!calendarPopup.hidden) renderCalendar();
+    }
+
+    pickerButton.addEventListener("click", toggleCalendar);
+    travelDate.addEventListener("click", toggleCalendar);
+    calendarPopup.addEventListener("click", (event) => {
+      const button = event.target.closest("button");
+      if (!button) return;
+      if (button.dataset.action === "confirm") {
+        calendarPopup.hidden = true;
+        return;
+      }
+      if (button.dataset.action) {
+        displayDate.setMonth(displayDate.getMonth() + (button.dataset.action === "next" ? 1 : -1));
+        renderCalendar();
+        return;
+      }
+      if (!button.dataset.day) return;
+      const selected = new Date(displayDate.getFullYear(), displayDate.getMonth() + Number(button.dataset.offset), Number(button.dataset.day));
+      travelDate.value = selected.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+      travelDateValue.value = selected.toISOString().slice(0, 10);
+    });
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".date-picker")) calendarPopup.hidden = true;
+    });
+
+    const travelDateTo = document.getElementById("travel-date-to");
+    const travelDateToValue = document.getElementById("travel-date-to-value");
+    const pickerToButton = document.getElementById("date-picker-to-button");
+    const calendarToPopup = document.getElementById("calendar-popup-to");
+    let displayDateTo = new Date();
+
+    function renderEndCalendar() {
+      const year = displayDateTo.getFullYear();
+      const month = displayDateTo.getMonth();
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const daysInPreviousMonth = new Date(year, month, 0).getDate();
+      const monthName = displayDateTo.toLocaleString("en-GB", { month: "long", year: "numeric" });
+      let days = "";
+      for (let i = firstDay - 1; i >= 0; i--) days += `<button type="button" class="calendar-day outside" data-offset="-1" data-day="${daysInPreviousMonth - i}">${daysInPreviousMonth - i}</button>`;
+      for (let day = 1; day <= daysInMonth; day++) days += `<button type="button" class="calendar-day" data-offset="0" data-day="${day}">${day}</button>`;
+      const remaining = 42 - (firstDay + daysInMonth);
+      for (let day = 1; day <= remaining; day++) days += `<button type="button" class="calendar-day outside" data-offset="1" data-day="${day}">${day}</button>`;
+      calendarToPopup.innerHTML = `<div class="calendar-heading"><button type="button" data-action="previous" aria-label="Previous month">‹</button><strong>${monthName}</strong><button type="button" data-action="next" aria-label="Next month">›</button></div><div class="calendar-weekdays"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div><div class="calendar-days">${days}</div><div class="calendar-actions"><button type="button" data-action="confirm">OK</button></div>`;
+    }
+
+    function toggleEndCalendar() {
+      calendarToPopup.hidden = !calendarToPopup.hidden;
+      if (!calendarToPopup.hidden) renderEndCalendar();
+    }
+
+    pickerToButton.addEventListener("click", toggleEndCalendar);
+    travelDateTo.addEventListener("click", toggleEndCalendar);
+    calendarToPopup.addEventListener("click", (event) => {
+      const button = event.target.closest("button");
+      if (!button) return;
+      if (button.dataset.action === "confirm") { calendarToPopup.hidden = true; return; }
+      if (button.dataset.action) {
+        displayDateTo.setMonth(displayDateTo.getMonth() + (button.dataset.action === "next" ? 1 : -1));
+        renderEndCalendar();
+        return;
+      }
+      if (!button.dataset.day) return;
+      const selected = new Date(displayDateTo.getFullYear(), displayDateTo.getMonth() + Number(button.dataset.offset), Number(button.dataset.day));
+      travelDateTo.value = selected.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+      travelDateToValue.value = selected.toISOString().slice(0, 10);
+    });
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".date-picker")) calendarToPopup.hidden = true;
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create an account | FlyTogether</title>
+  <link rel="stylesheet" href="/static/core/css/home.css?v=19">
+  <link rel="stylesheet" href="/static/core/css/login.css?v=10">
+</head>
+
+<body>
+  <header class="login-header"><a href="/">Fly<span>Together</span></a></header>
+
+  <main class="hero login-hero-background register-page">
+    <div class="hero-copy">
+      <section class="login-card register-card">
+        <p>STEP 3 OF 3</p>
+        <h1>Create your account</h1>
+        <span class="login-copy">Your email is verified. Complete your profile to join FlyTogether.</span>
+
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% if form.non_field_errors %}
+          <div class="login-error">{{ form.non_field_errors }}</div>
+          {% endif %}
+
+          <div class="registration-grid">
+            <div class="form-field">
+              {{ form.username.label_tag }}{{ form.username }}{{ form.username.errors }}
+            </div>
+            <div class="form-field">
+              {{ form.email.label_tag }}{{ form.email }}{{ form.email.errors }}
+            </div>
+            <div class="form-field">
+              {{ form.first_name.label_tag }}{{ form.first_name }}{{ form.first_name.errors }}
+            </div>
+            <div class="form-field">
+              {{ form.last_name.label_tag }}{{ form.last_name }}{{ form.last_name.errors }}
+            </div>
+            <div class="form-field">
+              {{ form.phone_number.label_tag }}{{ form.phone_number }}{{ form.phone_number.errors }}
+            </div>
+            <div class="form-field">
+              {{ form.languages.label_tag }}{{ form.languages }}{{ form.languages.errors }}
+            </div>
+            <div class="form-field">
+              {{ form.password1.label_tag }}{{ form.password1 }}{{ form.password1.errors }}
+            </div>
+            <div class="form-field">
+              {{ form.password2.label_tag }}{{ form.password2 }}{{ form.password2.errors }}
+            </div>
+          </div>
+
+          <section class="consent-field">
+            <h2>Account &amp; data consent</h2>
+            <p>We use your account, profile, and journey details to operate FlyTogether, find matching travellers,
+              manage connection requests, provide private messaging, and keep the platform safe.</p>
+            <p>Your email address, phone number, and flight details are not shared with another user unless a
+              connection is accepted or you choose to share them.</p>
+            <label class="consent-check">{{ form.terms_accepted }}<span>I have read and agree to the <a href="{% url 'journeys:terms' %}">Terms
+                  of Service</a> and <a href="{% url 'journeys:privacy' %}">Privacy Policy</a>.</span></label>
+            {{ form.terms_accepted.errors }}
+          </section>
+
+          <button type="submit">Create account</button>
+        </form>
+
+        <p class="login-switch">Already have an account? <a href="/accounts/login/">Log in</a></p>
+        <a class="return-home" href="/">Back to home</a>
+      </section>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="route route-one"></div>
+      <div class="route route-two"></div>
+      <div class="plane">✦</div>
+      <div class="flight-card">
+        <span class="card-label">YOUR TRIP</span>
+        <div class="flight-cities"><strong>LON</strong><span class="flight-line"></span><strong>DEL</strong></div>
+        <small>London &nbsp;•&nbsp; Delhi &nbsp;•&nbsp; 12 Jun</small>
+      </div>
+      <div class="traveller-card">
+        <div class="traveller-avatar">A</div>
+        <div><strong>Aarav is travelling too</strong><small>Same flight · Speaks Hindi &amp; English</small></div>
+        <span class="verified">✓</span>
+      </div>
+      <div class="person person-back"><div class="head"></div><div class="body"></div></div>
+      <div class="person person-front"><div class="head"></div><div class="hair"></div><div class="body"></div><div class="bag"></div></div>
+    </div>
+  </main>
+
+  <footer class="login-footer">FlyTogether · Travel with more peace of mind</footer>
+</body>
+
+</html>

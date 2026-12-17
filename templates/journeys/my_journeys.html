@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My journeys | FlyTogether</title>
+  <link rel="stylesheet" href="/static/core/css/journeys.css?v=10">
+</head>
+<body>
+  {% include 'includes/floating_nav.html' %}
+  <header class="journey-header"><a class="brand brand-light" href="/">Fly<span>Together</span></a><a class="back-home" href="{% url 'journeys:create' %}">Post a journey</a></header>
+  <main class="page-shell">
+    <section class="search-page">
+      <p class="eyebrow">MY JOURNEYS</p>
+      <h1>Your posted journeys</h1>
+      <div class="results my-journey-list">
+        {% for journey in journeys %}
+        <article class="journey-card my-journey-card">
+          <div class="avatar">✈</div>
+          <div>
+            <p class="name">{{ journey.departure_city }} to {{ journey.arrival_city }}</p>
+            <p>{{ journey.departure_date|date:"d M Y" }}</p>
+            {% if journey.airline %}<p>{{ journey.airline }}{% if journey.flight_number %} · {{ journey.flight_number }}{% endif %}</p>{% endif %}
+            {% if journey.layover_airport %}<p>Layover: {{ journey.layover_airport }}{% if journey.layover_terminal %} · {{ journey.layover_terminal }}{% endif %}</p>{% endif %}
+          </div>
+          <details class="journey-actions">
+            <summary aria-label="Journey actions">•••</summary>
+            <div class="journey-action-menu">
+              <a href="{% url 'journeys:edit_journey' journey.id %}">Edit journey</a>
+              <form method="post" action="{% url 'journeys:delete_journey' journey.id %}" onsubmit="return confirm('Delete this journey? This cannot be undone.');">
+                {% csrf_token %}
+                <button type="submit">Delete journey</button>
+              </form>
+            </div>
+          </details>
+        </article>
+        {% empty %}<p class="empty">You have not posted a journey yet.</p>{% endfor %}
+      </div>
+    </section>
+  </main>
+</body>
+</html>

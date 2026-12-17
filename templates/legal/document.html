@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if document == "terms" %}Terms of Service{% else %}Privacy Policy{% endif %} | FlyTogether</title>
+  <link rel="stylesheet" href="/static/core/css/legal.css?v=1">
+</head>
+
+<body>
+  <header class="legal-header"><a href="/">Fly<span>Together</span></a><a href="/accounts/register/">Create account</a></header>
+
+  <main class="legal-page">
+    {% if document == "terms" %}
+    <p class="legal-eyebrow">FLYTOGETHER</p>
+    <h1>Terms of Service</h1>
+    <p class="legal-intro">These terms describe how FlyTogether may be used to connect travellers and families.</p>
+
+    <section>
+      <h2>Using FlyTogether</h2>
+      <p>You must provide accurate account and journey information. You are responsible for the information you post,
+        the requests you send, and the messages you share.</p>
+    </section>
+    <section>
+      <h2>Connections and safety</h2>
+      <p>FlyTogether helps people find one another; it does not guarantee a match, travel assistance, or the conduct of
+        any user. Only connect with people you are comfortable speaking with, and use your own judgement when making
+        travel arrangements.</p>
+    </section>
+    <section>
+      <h2>Private conversations</h2>
+      <p>Private messaging becomes available only after a traveller accepts a connection request. Do not share sensitive
+        financial, identity, or travel-document information through the platform.</p>
+    </section>
+    <section>
+      <h2>Account access</h2>
+      <p>We may restrict or remove access where an account is used unlawfully, impersonates another person, or creates
+        a safety risk for the community.</p>
+    </section>
+    {% else %}
+    <p class="legal-eyebrow">FLYTOGETHER</p>
+    <h1>Privacy Policy</h1>
+    <p class="legal-intro">This policy explains how FlyTogether uses the information you provide.</p>
+
+    <section>
+      <h2>Information we collect</h2>
+      <p>We collect account information such as your username, name, email address, phone number, languages, and the
+        journey information you choose to post. We also store connection requests and private messages.</p>
+    </section>
+    <section>
+      <h2>How we use it</h2>
+      <p>We use this information to operate your account, show matching journeys, process connection requests, enable
+        accepted users to message privately, provide support, and help keep FlyTogether safe.</p>
+    </section>
+    <section>
+      <h2>What other users can see</h2>
+      <p>Journey listings show the route, date, traveller name, and languages provided for the listing. Your email,
+        phone number, and flight details are not shown to another user unless a connection is accepted or you choose to
+        share them.</p>
+    </section>
+    <section>
+      <h2>Your choices</h2>
+      <p>You can update your account details and journeys from FlyTogether. Email and phone verification are optional
+        features and are not enabled until the relevant verification service is available.</p>
+    </section>
+    {% endif %}
+
+    <p class="legal-note">This is a project-stage policy and should receive legal review before public launch.</p>
+  </main>
+
+  <footer>FlyTogether · Travel with more peace of mind</footer>
+</body>
+
+</html>

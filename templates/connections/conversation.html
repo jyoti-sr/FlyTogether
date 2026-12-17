@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Chat | FlyTogether</title>
+    <link rel="stylesheet" href="/static/core/css/connections.css?v=2">
+</head>
+
+<body class="chat-body">{% include 'includes/floating_nav.html' %}
+    <header class="connection-header"><a href="{% url 'connections:inbox' %}">My requests</a>
+        <div><strong>{{ other_user.first_name|default:other_user.username }}</strong></div>
+    </header>
+    <main class="chat-layout">
+        <aside class="connected-travellers">
+            <h2>Connected travellers</h2>{% for connected_thread in message_threads %}<div class="connected-traveller">
+                {% if connected_thread.connection_request.requester == user %}
+                <strong>
+                    {{connected_thread.connection_request.journey.traveller.first_name|default:connected_thread.connection_request.journey.traveller.username}}
+                </strong>
+                {% else%}
+                <strong>{{connected_thread.connection_request.requester.first_name|default:connected_thread.connection_request.requester.username}}
+                </strong>
+                {%endif %}<a href="{% url 'journeys:conversation' connected_thread.id %}">Sendmessage</a>
+            </div>
+            {% empty %}<p>No accepted connections yet.</p>
+            {% endfor %}
+        </aside>
+        <section class="chat-shell">
+            <div class="chat-thread">{% for message in thread.messages.all %}<div
+                    class="message {% if message.sender_id == user.id %}mine{% else %}theirs{% endif %}">
+                    <p>{{ message.body|linebreaksbr }}</p><small>{{ message.created_at|date:"d M, H:i" }}</small>
+                </div>{% empty %}<p class="empty-chat">Start the private conversation.</p>{% endfor %}</div>
+            <form class="message-form" method="post">{% csrf_token %}{{ form.body }}<button type="submit">Send</button>
+            </form>
+        </section>
+    </main>
+</body>
+
+</html>

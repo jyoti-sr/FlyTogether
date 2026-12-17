@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notifications | FlyTogether</title>
+  <link rel="stylesheet" href="/static/core/css/journeys.css?v=12">
+  <link rel="stylesheet" href="/static/core/css/connections.css?v=4">
+</head>
+<body>
+  {% include 'includes/floating_nav.html' %}
+  <header class="connection-header"><a href="/">Fly<span>Together</span></a><a href="{% url 'journeys:my_journeys' %}">My journeys</a></header>
+  <main class="connection-page inbox activity-page">
+    <p class="eyebrow">ACTIVITY</p>
+    <h1>Notifications</h1>
+    {% if pending_requests %}
+    <section>
+      <h2>Pending requests</h2>
+      {% for item in pending_requests %}
+      <article class="request-row">
+        <div><strong>{{ item.requester.first_name|default:item.requester.username }}</strong><p>{{ item.journey.departure_city }} to {{ item.journey.arrival_city }} · {{ item.journey.departure_date|date:"d M Y" }}</p></div>
+        <div class="row-actions"><form method="post" action="{% url 'journeys:respond' item.id 'accept' %}">{% csrf_token %}<button>Accept</button></form><form method="post" action="{% url 'journeys:respond' item.id 'decline' %}">{% csrf_token %}<button class="decline">Decline</button></form></div>
+      </article>
+      {% endfor %}
+    </section>
+    {% endif %}
+    <section>
+      <h2>Activity log</h2>
+      {% for notification in notifications %}
+      <a class="request-row activity-row" href="{{ notification.link|default:'#' }}"><div><strong>{{ notification.text }}</strong><p>{{ notification.created_at|date:"d M Y, H:i" }}</p></div></a>
+      {% empty %}<p class="empty">You have no activity yet.</p>{% endfor %}
+    </section>
+  </main>
+</body>
+</html>

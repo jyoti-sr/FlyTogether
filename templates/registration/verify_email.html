@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enter verification code | FlyTogether</title>
+  <link rel="stylesheet" href="/static/core/css/login.css?v=11">
+</head>
+
+<body>
+  <header class="login-header"><a href="/">Fly<span>Together</span></a></header>
+  <main class="verification-page">
+    <section class="login-card verification-card">
+      <p>STEP 2 OF 3</p>
+      <h1>Enter your code</h1>
+      <span class="login-copy">We sent a six-digit code to <strong>{{ email }}</strong>. It expires in 10 minutes.</span>
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <label for="{{ form.code.id_for_label }}">{{ form.code.label }}</label>
+        {{ form.code }}
+        {{ form.code.errors }}
+        <button type="submit">Verify email</button>
+      </form>
+
+      <a class="return-home" href="{% url 'register' %}">Use a different email</a>
+    </section>
+  </main>
+  <footer class="login-footer">FlyTogether · Travel with more peace of mind</footer>
+</body>
+
+</html>

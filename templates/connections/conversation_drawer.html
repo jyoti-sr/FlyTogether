@@ -1,0 +1,3 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/static/core/css/conversation-drawer.css?v=2"></head>
+<body><main class="drawer-chat"><header><strong>{{ other_user.first_name|default:other_user.username }}</strong></header><div class="drawer-chat-messages">{% for message in thread.messages.all %}<div class="drawer-message {% if message.sender_id == user.id %}mine{% else %}theirs{% endif %}">{{ message.body|linebreaksbr }}</div>{% empty %}<p>Start the private conversation.</p>{% endfor %}</div><form method="post">{% csrf_token %}{{ form.body }}<button type="submit">Send</button></form></main></body></html>

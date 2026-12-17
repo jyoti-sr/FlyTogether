@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Log in | FlyTogether</title>
+  <link rel="stylesheet" href="/static/core/css/home.css?v=9">
+  <link rel="stylesheet" href="/static/core/css/login.css?v=9">
+</head>
+
+<body>
+  <header class="login-header"><a href="/">Fly<span>Together</span></a></header>
+  <section class="hero login-hero-background">
+    <div class="hero-copy">
+      <section class="login-card">
+        <p>{% if next %}LOGIN REQUIRED{% else %}WELCOME BACK{% endif %}</p>
+        <h1>{% if next %}Log in to continue{% else %}Log in to FlyTogether{% endif %}</h1><span class="login-copy">Log
+          in to post a journey, connect with travellers, and manage your requests.</span>{% if form.errors %}<div
+          class="login-error">Your username or password is incorrect.</div>{% endif %}<form method="post">
+            {% csrf_token%}<label for="id_username">Username</label>{{ form.username }}<label for="id_password">Password</label>
+            {{form.password }}{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}<button
+            type="submit">Log in</button></form>
+        <p class="login-switch">New to FlyTogether? <a href="/accounts/register/">Create an account</a></p>
+        <a class="return-home" href="/">Back to home</a>
+      </section>
+    </div>
+    <div class="hero-art" aria-label="Illustration of a family traveller at an airport">
+      <div class="route route-one"></div>
+      <div class="route route-two"></div>
+      <div class="plane">✦</div>
+      <div class="flight-card"><span class="card-label">YOUR TRIP</span>
+        <div class="flight-cities"><strong>LON</strong><span class="flight-line"></span><strong>DEL</strong></div>
+        <small>London &nbsp;•&nbsp; Delhi &nbsp;•&nbsp; 12 Jun</small>
+      </div>
+      <div class="traveller-card">
+        <div class="traveller-avatar">A</div>
+        <div><strong>Aarav is travelling too</strong><small>Same flight · Speaks Hindi & English</small></div><span
+          class="verified">✓</span>
+      </div>
+      <div class="person person-back">
+        <div class="head"></div>
+        <div class="body"></div>
+      </div>
+      <div class="person person-front">
+        <div class="head"></div>
+        <div class="hair"></div>
+        <div class="body"></div>
+        <div class="bag"></div>
+      </div>
+    </div>
+  </section>
+  <footer class="login-footer">FlyTogether · Travel with more peace of mind</footer>
+</body>
+
+</html>
