@@ -9,6 +9,9 @@ ALLOWED_HOSTS = [ "flytogether-nwcq8.faable.link",
                    "localhost",
                    "127.0.0.1",
                     ]
+CSRF_TRUSTED_ORIGINS = [
+    "https://flytogether-nwcq8.faable.link",
+]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
