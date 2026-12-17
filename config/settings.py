@@ -5,7 +5,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = "replace-this-development-key-before-deployment"
 DEBUG = True
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [ "flytogether-nwcq8.faable.link",
+                   "localhost",
+                   "127.0.0.1",
+                    ]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
